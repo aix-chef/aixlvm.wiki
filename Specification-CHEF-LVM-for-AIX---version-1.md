@@ -5,7 +5,7 @@ The first version of CHEF LVM for AIX contains basic feature to manage storage t
 As a chef administrator, I want to ensure that a volume group exists and is varied on with list the specified disks (physical volumes) and attributes. If the volume group is a new volume group, then it will be created as a __scalable__ volume group.
 
 Chef receive should be:
-#### Actions
+## Actions
 <table>
   <tr>
     <th>Action</th>
@@ -17,7 +17,7 @@ Chef receive should be:
   </tr>
 </table>
 
-#### Parameters
+## Parameters
 <table>
   <tr>
     <th>Attribute</th>
@@ -45,8 +45,7 @@ Chef receive should be:
   </tr>
 </table>
 
-#### Examples
-
+## Examples
 Create a volume group called `datavg` comprising 3 disks as a hot spare.
 
 ```
@@ -57,12 +56,12 @@ aixlvm_volume_group 'datavg' do
 end
 ```
 
-### Behaviour
+## Behaviour
 * If the volume group does not exist a __scalable__ volume group will be created as specified
 * If the volume group exists it will be modified to reflect the specified parameters. The type of the volume group, normal, big or scalable, will not be modified.
   * Physical volumes will be added to or removed from the volume group
 
-### Error cases
+## Error cases
 
 * One or more of the specified physical volume names do not exist
 * One or more of the specified physical volumes are use in a different volume group
@@ -72,7 +71,7 @@ end
 As an AIX chef administrator, I want to be guaranteed that a __JFS2__ logical volume exists on a volume group.
 
 Chef receive should be:
-#### Actions
+## Actions
 <table>
   <tr>
     <th>Action</th>
@@ -84,7 +83,7 @@ Chef receive should be:
   </tr>
 </table>
 
-#### Parameters
+## Parameters
 <table>
   <tr>
     <th>Attribute</th>
@@ -120,7 +119,7 @@ Chef receive should be:
   </tr>
 </table>
 
-#### Examples
+## Examples
 ```
 aixlvm_logical_volume 'home' do
         group 'datavg'
@@ -130,11 +129,11 @@ aixlvm_logical_volume 'home' do
 end
 ```
 
-### Behaviour
+## Behaviour
 * If the logical volume does not exist a __JFS2__ logical volume will be created as specified
 * If the logical volume exists it will be modified to reflect the specified parameters.
 
-### Error cases
+## Error cases
 
 * Volume group doesn't exist.
 * Logical volume is a member of a different volume group
@@ -147,7 +146,7 @@ end
 As a chef administrator, I want ensure that a filesystem exists on a logical volume with a specific size and a specific mount point. If either the filesystem or the logical volume does not exist then it will be created. A new entry will be added to `/etc/filesystems`.
 
 Chef receive should be:
-#### Actions
+## Actions
 <table>
   <tr>
     <th>Action</th>
@@ -159,7 +158,7 @@ Chef receive should be:
   </tr>
 </table>
 
-#### Parameters
+## Parameters
 <table>
   <tr>
     <th>Attribute</th>
@@ -195,7 +194,7 @@ It's can be a set of 512k blocks, a size in M or a size in G
   </tr>
 </table>
 
-#### Examples
+## Examples
 
 Create a filesystem mounted on `/sites` on logical volume `lv22` with a size of 128 MB.
 
@@ -206,12 +205,12 @@ aixlvm_filesystem '/sites' do
         action :create
 end
 ```
-### Behaviour
+## Behaviour
 
 * If the filesystem does not exist it will be created as a JFS2 filesystem with version 2 extended attributes
 * If the filesystem exists its characteristics will be modified to match the new specification
 
-### Error cases
+## Error cases
 
 * The specified filesystem exists on a different logical volume
 * Illegal mount point name
@@ -227,4 +226,3 @@ end
     <tr> <td>2048</td> <td align='right'>16</td> </tr>
     <tr> <td>4096</td> <td align='right'>32</td> </tr>
   </table>
- 
