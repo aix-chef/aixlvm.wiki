@@ -1,6 +1,6 @@
 The first version of CHEF LVM for AIX contains basic feature to manage storage tools for AIX
 
-# Volume Groupe
+# Volume Group
 
 As a chef administrator, I want to ensure that a volume group exists and is varied on with list the specified disks (physical volumes) and attributes. If the volume group is a new volume group, then it will be created as a __scalable__ volume group.
 
@@ -66,3 +66,78 @@ end
 
 * One or more of the specified physical volume names do not exist
 * One or more of the specified physical volumes are use in a different volume group
+
+# Logical Volume
+
+As an AIX chef administrator, I want to be guaranteed that a JFS2 logical volume exists on a volume group.
+
+Chef receive should be:
+#### Actions
+<table>
+  <tr>
+    <th>Action</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>:create</td>
+    <td>(default) Creates or modifies an AIX JFS2 logical volume</td>
+  </tr>
+</table>
+
+#### Parameters
+<table>
+  <tr>
+    <th>Attribute</th>
+    <th>Description</th>
+    <th>Example</th>
+    <th>Default</th>
+  </tr>
+  <tr>
+    <td>name</td>
+    <td>(name attribute) Name of the logical volume</td>
+    <td><tt>datalv</tt></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>volume_group</td>
+    <td>(required) Volume group in which to create the new logical volume (not required if the volume is declared inside of an `lvm_volume_group` block)</td>
+    <td><tt>datavg</tt></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>size</td>
+    <td>(required) Minimum size of the logical volume in MB. The actual size allocated my be slightly greater.
+    </td>
+    <td>
+    </td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>copies</td>
+    <td>(optional) Number of copies of each logical partition. Legal values are <tt>1, 2, 3</tt></td>
+    <td>2</td>
+    <td>1</td>
+  </tr>
+</table>
+
+#### Examples
+```
+aixlvm_logical_volume 'home' do
+        group 'datavg'
+        size   512 //  MB
+        copies 2
+        action :create
+end
+```
+
+### Behaviour
+* If the logical volume does not exist a __JFS2__ logical volume will be created as specified
+* If the logical volume exists it will be modified to reflect the specified parameters.
+
+### Error cases
+
+* Volume group doesn't exist.
+* Logical volume is a member of a different volume group
+* Insufficient space available in the volume group to allocate the requested size
+* When reducing the size of an LV, the new size is less than the used space
+* Illegal number of copies
